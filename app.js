@@ -2,7 +2,7 @@ const APP_LINKS = {
   atlas: "https://atlante.courdemiracles.net/",
   quiz: "https://courdemiracles.net/apps/quiz-arte/",
   pixel: "https://courdemiracles-pixel-sheet.vercel.app/apps/pixel-sheet-converter/",
-  semanticEngine: "https://motore.courdemiracles.net/",
+  semanticEngine: "https://catalogo-edilizio-motore.vercel.app/",
   irisToroid: "https://www.geogebra.org/m/wnr6bwjd",
   geogebraProfile: "https://www.geogebra.org/u/scat_to",
 };
