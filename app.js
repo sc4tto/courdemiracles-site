@@ -2,6 +2,7 @@ const APP_LINKS = {
   atlas: "https://atlante.courdemiracles.net/",
   quiz: "https://courdemiracles.net/apps/quiz-arte/",
   pixel: "https://courdemiracles-pixel-sheet.vercel.app/apps/pixel-sheet-converter/",
+  semanticEngine: "https://catalogo-edilizio-motore.vercel.app/",
   irisToroid: "https://www.geogebra.org/m/wnr6bwjd",
   geogebraProfile: "https://www.geogebra.org/u/scat_to",
 };
@@ -131,8 +132,8 @@ const contentItems = {
     title: "Laboratorio",
     description: "Il nucleo operativo raccoglie le applicazioni già utilizzabili e i prototipi ancora in sviluppo.",
     path: "~/laboratorio",
-    meta: [["online", "3 applicazioni"], ["prototipi", "1"], ["apertura", "nel browser"], ["stato", "operativo"]],
-    children: ["atlas", "quiz", "pixel", "trace"],
+    meta: [["online", "4 applicazioni"], ["prototipi", "1"], ["apertura", "nel browser"], ["stato", "operativo"]],
+    children: ["atlas", "quiz", "pixel", "semanticEngine", "trace"],
   },
   atlas: {
     index: "08",
@@ -164,8 +165,18 @@ const contentItems = {
     href: APP_LINKS.pixel,
     actionLabel: "Avvia il convertitore",
   },
-  trace: {
+  semanticEngine: {
     index: "11",
+    code: "LAB / ARCHITETTURA GENERATIVA",
+    title: "Motore semantico — Catalogo edilizio",
+    description: "Editor generativo per comporre spazi, relazioni funzionali, aperture e percorsi distributivi. Include il riempimento dei vuoti in corridoi e una vista semantica della pianta.",
+    path: "~/laboratorio/motore-semantico.web",
+    meta: [["tipo", "editor generativo"], ["ambito", "architettura"], ["stato", "online"], ["apertura", "nuova scheda"]],
+    href: APP_LINKS.semanticEngine,
+    actionLabel: "Apri il motore",
+  },
+  trace: {
+    index: "12",
     code: "LAB / PROTOTIPO",
     title: "Trace Sheet Studio",
     description: "Strumento in sviluppo per l’analisi e la vettorializzazione di immagini e disegni.",
@@ -173,7 +184,7 @@ const contentItems = {
     meta: [["tipo", "prototipo"], ["ambito", "immagini"], ["stato", "in sviluppo"], ["accesso", "non pubblicato"]],
   },
   profile: {
-    index: "12",
+    index: "13",
     code: "PROFILE / IDENTITÀ",
     title: "Profilo",
     description: "Spazio predisposto per biografia, curriculum, competenze, contatti e collegamenti ai profili esterni.",
@@ -546,6 +557,7 @@ const commands = [
   { label: "Avvia Atlante storico", detail: "Applicazione online", keys: "↗", search: "atlante lab", action: () => openExternal("atlas") },
   { label: "Avvia Quiz di storia dell’arte", detail: "73 opere", keys: "↗", search: "quiz arte lab", action: () => openExternal("quiz") },
   { label: "Avvia Pixel Sheet Converter", detail: "Applicazione online", keys: "↗", search: "pixel converter immagini lab", action: () => openExternal("pixel") },
+  { label: "Apri Motore semantico", detail: "Architettura generativa", keys: "↗", search: "motore semantico catalogo edilizio architettura corridoi", action: () => openExternal("semanticEngine") },
   { label: "Mostra profilo", detail: "Biografia, CV e contatti", keys: "", search: "profilo curriculum contatti", action: () => renderPreview("profile") },
   { label: "Guida ai comandi", detail: "Istruzioni essenziali", keys: "?", search: "help aiuto guida", action: () => { switchWorkspace("desk"); executeCommand("help", { echo: false }); terminalInput.focus(); } },
 ];
