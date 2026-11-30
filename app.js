@@ -2,6 +2,7 @@ const APP_LINKS = {
   atlas: "https://atlante.courdemiracles.net/",
   quiz: "https://courdemiracles.net/apps/quiz-arte/",
   pixel: "https://courdemiracles-pixel-sheet.vercel.app/apps/pixel-sheet-converter/",
+  structuralGrammar: "https://github.com/sc4tto/forme-gh-compatibili-estese",
   semanticEngine: "https://motore.courdemiracles.net/",
   irisToroid: "https://www.geogebra.org/m/wnr6bwjd",
   geogebraProfile: "https://www.geogebra.org/u/scat_to",
@@ -133,7 +134,7 @@ const contentItems = {
     description: "Il nucleo operativo raccoglie le applicazioni già utilizzabili e i prototipi ancora in sviluppo.",
     path: "~/laboratorio",
     meta: [["online", "4 applicazioni"], ["prototipi", "1"], ["apertura", "nel browser"], ["stato", "operativo"]],
-    children: ["atlas", "quiz", "pixel", "semanticEngine", "trace"],
+    children: ["atlas", "structuralGrammar", "quiz", "pixel", "semanticEngine", "trace"],
   },
   atlas: {
     index: "08",
@@ -144,6 +145,16 @@ const contentItems = {
     meta: [["tipo", "web app"], ["indirizzo", "atlante.courdemiracles.net"], ["stato", "online"], ["apertura", "nuova scheda"]],
     href: APP_LINKS.atlas,
     actionLabel: "Avvia l’atlante",
+  },
+  structuralGrammar: {
+    index: "08A",
+    code: "LAB / GRAMMATICHE STRUTTURALI",
+    title: "Grammatiche strutturali",
+    description: "Un archivio operativo di formule parametriche e definizioni Grasshopper: superfici, tori, nodi, quadriche e pattern da cui derivare forme per gioielli, prototipi e strutture architettoniche.",
+    path: "~/laboratorio/grammatiche-strutturali.dev",
+    meta: [["tipo", "archivio parametrico"], ["strumenti", "Grasshopper · GeoGebra"], ["scale", "oggetto · architettura"], ["stato", "in sviluppo"]],
+    href: APP_LINKS.structuralGrammar,
+    actionLabel: "Apri l’archivio su GitHub",
   },
   quiz: {
     index: "09",
@@ -193,8 +204,8 @@ const contentItems = {
   },
   art: {
     index: "16", code: "ARTE / INDEX", title: "Arte",
-    description: "Archivio indipendente per pittura, grafica e scultura, pensato anche per opere digitali e lavori tridimensionali realizzati in VR.",
-    path: "~/arte", meta: [["sezioni", "3"], ["supporti", "2D + 3D"], ["accesso", "workspace 05"], ["stato", "struttura pronta"]],
+    description: "Archivio indipendente per pittura, grafica, scultura e gioielli, pensato anche per opere digitali e lavori tridimensionali realizzati in VR.",
+    path: "~/arte", meta: [["sezioni", "4"], ["supporti", "2D + 3D"], ["accesso", "workspace 05"], ["stato", "struttura pronta"]],
     workspace: "art", workspaceLabel: "Apri l’archivio arte",
   },
   painting: {
@@ -211,6 +222,11 @@ const contentItems = {
     index: "19", code: "ARTE / SCULTURA", title: "Scultura",
     description: "Spazio per sculture, ambienti e quadri tridimensionali esportati da Gravity Sketch, Tilt Brush o strumenti compatibili.",
     path: "~/arte/scultura", meta: [["formati", "GLB · GLTF"], ["origine", "VR + modellazione"], ["vista", "3D interattiva"]],
+  },
+  jewellery: {
+    index: "20", code: "ARTE / GIOIELLI", title: "Gioielli",
+    description: "Archivio per forme indossabili, prototipi e manufatti. Alcune opere nascono dalla ricerca sulle grammatiche strutturali, ma qui sono presentate come lavori autonomi.",
+    path: "~/arte/gioielli", meta: [["supporti", "gioiello · prototipo"], ["processi", "modellazione · stampa · fusione"], ["origine", "ricerca geometrica"], ["stato", "da popolare"]],
   },
   media: {
     index: "13",
