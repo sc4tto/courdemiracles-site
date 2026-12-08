@@ -134,7 +134,7 @@ const contentItems = {
     description: "Il nucleo operativo raccoglie le applicazioni già utilizzabili e i prototipi ancora in sviluppo.",
     path: "~/laboratorio",
     meta: [["online", "4 applicazioni"], ["prototipi", "1"], ["apertura", "nel browser"], ["stato", "operativo"]],
-    children: ["atlas", "structuralGrammar", "quiz", "pixel", "semanticEngine", "trace"],
+    children: ["atlas", "structuralGrammar", "quiz", "pixel", "semanticEngine", "semanticExporter", "trace"],
   },
   atlas: {
     index: "08",
@@ -186,8 +186,16 @@ const contentItems = {
     href: APP_LINKS.semanticEngine,
     actionLabel: "Apri il motore",
   },
-  trace: {
+  semanticExporter: {
     index: "12",
+    code: "LAB / PIPELINE 3D",
+    title: "Semantic Exporter — Rhino → Roblox",
+    description: "Pipeline in sviluppo per trasformare layer semantici di Rhino e Grasshopper in asset ordinati per Roblox Studio: geometrie visive, componenti interattivi, decorazioni e collisioni semplificate.",
+    path: "~/laboratorio/semantic-exporter.dev",
+    meta: [["origine", "Rhino · Grasshopper"], ["destinazione", "Roblox Studio · FBX"], ["output", "visuali · interattivi · collisioni"], ["stato", "v0.1 in costruzione"]],
+  },
+  trace: {
+    index: "13",
     code: "LAB / PROTOTIPO",
     title: "Trace Sheet Studio",
     description: "Strumento in sviluppo per l’analisi e la vettorializzazione di immagini e disegni.",
