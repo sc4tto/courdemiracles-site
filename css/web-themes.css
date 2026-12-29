@@ -1,0 +1,164 @@
+/*
+ * WEB.01 — Cour de Miracles / optional graphical layer.
+ * No theme attribute = the original stylesheet, unchanged.
+ * The dark canvas/terminal remain dark in both alternatives, so the existing
+ * 3D canvas drawing and terminal are readable without changing application JS.
+ */
+.cdm-theme-control[hidden] { display: none !important; }
+.cdm-theme-control {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font: .75rem/1.2 var(--mono, monospace); white-space: nowrap;
+}
+.cdm-theme-control select {
+  max-width: 108px; min-height: 28px; padding: 3px 4px;
+  border: 1px solid var(--line); border-radius: 2px;
+  background: var(--panel, var(--surface)); color: var(--text, var(--ink));
+  font: inherit; cursor: pointer;
+}
+.cdm-theme-control select:focus-visible { outline: 2px solid var(--green-bright, var(--accent)); outline-offset: 2px; }
+/* Make room for one new control without removing any navigation action. */
+.system-bar { grid-template-columns: auto minmax(0, 1fr) auto; }
+.system-tools { gap: 9px; }
+.workspace-switcher { min-width: 0; max-width: 100%; justify-self: center; overflow-x: auto; }
+.workspace-tab { flex-shrink: 0; }
+@media (max-width: 1320px) {
+  .system-bar { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .system-state, .cdm-theme-control > span { display: none; }
+}
+@media (max-width: 900px) { .system-tools { gap: 5px; padding-right: 7px; } }
+@media (max-width: 680px) { .system-bar { grid-template-columns: auto minmax(0, 1fr); } .system-tools { min-width: 0; } }
+.site-header { flex-wrap: wrap; }
+
+/* Central palette: replace values here to iterate without touching the layout. */
+html[data-cdm-theme="ibrido"] {
+  --graphite: #202725; --graphite-2: #252e2b; --panel: #293330; --panel-2: #36413c;
+  --line: #77817a; --line-soft: rgba(165,180,171,.23);
+  --paper: #eee9dc; --paper-2: #dfd6c5; --ink: #202a28;
+  --text: #f0eee7; --muted: #c0c9c1;
+  --green: #e7ae74; --green-bright: #f5bc83; --amber: #e3b478;
+  --red: #98513d; --blue: #a4c9d2; --accent: #94502e;
+  --cdm-chrome: #202927; --cdm-bar: #35413b; --cdm-line: #62706a;
+  --cdm-label-bg: #e0ad76; --cdm-label-ink: #222c28;
+  --cdm-row: #d7dfd8; --cdm-row-hover: #42514a; --cdm-row-selected: #eaffee;
+  --cdm-subtle: #bac5bd; --cdm-tree: #293330;
+  --cdm-table: #263634; --cdm-grid: rgba(173,194,183,.12);
+  --cdm-instruction: #c3cec6; --cdm-card-blue: #456b76; --cdm-card-paper: #eee9dc;
+  --cdm-card-orange: #cf945b; --cdm-card-media: #984b38;
+  --shadow: 0 8px 18px rgba(0,0,0,.30);
+}
+html[data-cdm-theme="speculative"] {
+  --graphite: #dad7cb; --graphite-2: #e8e4d8; --panel: #e5e0d3; --panel-2: #d8d1c2;
+  --line: #8d8c80; --line-soft: rgba(48,57,51,.18);
+  --paper: #f2eee3; --paper-2: #e3dbca; --ink: #202927;
+  --text: #232e2a; --muted: #46564f;
+  --green: #9c492a; --green-bright: #9b492b; --amber: #984629;
+  --red: #98452b; --blue: #3e626e; --accent: #8e3c20;
+  --cdm-chrome: #eae6d9; --cdm-bar: #ddd7c8; --cdm-line: #969589;
+  --cdm-label-bg: #9b492b; --cdm-label-ink: #fff8eb;
+  --cdm-row: #353f39; --cdm-row-hover: #d5ccbb; --cdm-row-selected: #26312d;
+  --cdm-subtle: #4a574e; --cdm-tree: #e5e0d3;
+  --cdm-table: #e4e0d4; --cdm-grid: rgba(52,79,80,.11);
+  --cdm-instruction: #4b5c53; --cdm-card-blue: #416673; --cdm-card-paper: #f2eee3;
+  --cdm-card-orange: #c87841; --cdm-card-media: #9c4a34;
+  --shadow: 0 5px 14px rgba(38,42,37,.19);
+}
+
+html[data-cdm-theme] .system-bar,
+html[data-cdm-theme] .status-bar { background: var(--cdm-chrome); border-color: var(--cdm-line); color: var(--cdm-subtle); box-shadow: none; }
+html[data-cdm-theme] .brand { color: var(--text); }
+html[data-cdm-theme] .workspace-tab { color: var(--cdm-subtle); border-color: var(--line-soft); }
+html[data-cdm-theme] .workspace-tab span { color: var(--cdm-subtle); }
+html[data-cdm-theme] .workspace-tab:hover { background: var(--cdm-row-hover); color: var(--text); }
+html[data-cdm-theme] .workspace-tab.is-active { color: var(--text); box-shadow: inset 0 -2px 0 var(--green); }
+html[data-cdm-theme] .workspace-tab.is-active span { color: var(--green); }
+html[data-cdm-theme] .desktop-body,
+html[data-cdm-theme] .workspace { background: var(--cdm-line); }
+html[data-cdm-theme] .tile { border-color: var(--cdm-line); box-shadow: none; }
+html[data-cdm-theme] .window-bar { background: var(--cdm-bar); border-color: var(--cdm-line); color: var(--muted); }
+html[data-cdm-theme] .window-name { background: var(--cdm-label-bg); color: var(--cdm-label-ink); border-color: var(--cdm-line); }
+html[data-cdm-theme] .window-status { color: var(--cdm-subtle); }
+html[data-cdm-theme] .tree-row { background: var(--cdm-tree); color: var(--cdm-row); border-color: var(--cdm-line); }
+html[data-cdm-theme] .tree-row:hover,
+html[data-cdm-theme] .tree-row.is-selected,
+html[data-cdm-theme] .folder-row.is-expanded { background: var(--cdm-row-hover); color: var(--cdm-row-selected); }
+html[data-cdm-theme] .tree-row small,
+html[data-cdm-theme] .tree-twist,
+html[data-cdm-theme] .browser-footer { color: var(--cdm-subtle); }
+html[data-cdm-theme] .browser-footer { border-color: var(--cdm-line); }
+html[data-cdm-theme] .worktable {
+  background: linear-gradient(var(--cdm-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cdm-grid) 1px, transparent 1px), var(--cdm-table);
+  background-size: 32px 32px, 32px 32px, auto;
+}
+html[data-cdm-theme="speculative"] .worktable::after {
+  /* Drafting registration marks, behind all interactive objects. */
+  background-image: linear-gradient(90deg, var(--cdm-grid) 1px, transparent 1px),
+    linear-gradient(var(--cdm-grid) 1px, transparent 1px);
+  background-size: 128px 128px;
+  background-position: 0 0;
+}
+html[data-cdm-theme] .table-instruction { color: var(--cdm-instruction); }
+html[data-cdm-theme] .blueprint-object,
+html[data-cdm-theme] .card-blue { background: var(--cdm-card-blue); color: #fff; }
+html[data-cdm-theme] .folder-object,
+html[data-cdm-theme] .folder-tab,
+html[data-cdm-theme] .card-amber { background: var(--cdm-card-orange); color: #211b15; }
+html[data-cdm-theme] .media-object { background: var(--cdm-card-media); color: #fff6ed; }
+html[data-cdm-theme] .note-object,
+html[data-cdm-theme] .card-paper { background: var(--cdm-card-paper); color: var(--ink); }
+html[data-cdm-theme] .card-dark { color: #eee9dc; }
+html[data-cdm-theme] .preview-actions a,
+html[data-cdm-theme] .preview-actions button,
+html[data-cdm-theme] .inspector-content a,
+html[data-cdm-theme] .inspector-content button { border-radius: 0; }
+html[data-cdm-theme] .preview-actions .secondary { color: var(--ink); background: transparent; }
+html[data-cdm-theme] .preview-code,
+html[data-cdm-theme] .section-code { color: #8e3c20; }
+
+html[data-cdm-theme="speculative"] { color-scheme: light; }
+html[data-cdm-theme="speculative"] .note-object,
+html[data-cdm-theme="speculative"] .folder-object,
+html[data-cdm-theme="speculative"] .blueprint-object,
+html[data-cdm-theme="speculative"] .media-object {
+  outline: 1px solid rgba(32,41,39,.32); outline-offset: 2px;
+}
+html[data-cdm-theme="speculative"] .preview-content,
+html[data-cdm-theme="speculative"] .inspector-content,
+html[data-cdm-theme="speculative"] .collection-window { border-top: 2px solid var(--green); }
+html[data-cdm-theme] .terminal-window,
+html[data-cdm-theme] .sphere-stage,
+html[data-cdm-theme] .sphere-portal,
+html[data-cdm-theme] .showcase-control,
+html[data-cdm-theme] .monitor-screen,
+html[data-cdm-theme] .command-palette {
+  color-scheme: dark; --paper: #eee9dc; --text: #f0eee7; --muted: #c0c9c1;
+  --green: #e7ae74; --green-bright: #f5bc83; --blue: #a4c9d2; --amber: #edb978;
+  color: #eee9dc;
+}
+html[data-cdm-theme] .terminal-bar .window-name { background: #1b201c; color: var(--green); }
+html[data-cdm-theme] .terminal-form input::placeholder { color: #a9b5ad; }
+html[data-cdm-theme] .sphere-heading p,
+html[data-cdm-theme] .sphere-legend,
+html[data-cdm-theme] .monitor-screen p { color: #c0c9c1; }
+html[data-cdm-theme] .node-list button { background: var(--cdm-tree); color: var(--cdm-row); border-color: var(--cdm-line); }
+html[data-cdm-theme] .node-list button:hover,
+html[data-cdm-theme] .node-list button.is-selected { background: var(--cdm-row-hover); color: var(--cdm-row-selected); }
+html[data-cdm-theme] .sphere-portal > span { background: #26312d; border-color: #bf9062; color: #eee9dc; }
+
+/* The two older archive pages share the palette without adopting the desktop layout. */
+html[data-cdm-theme] .site-header { border-color: var(--line); }
+html[data-cdm-theme] .site-header nav a,
+html[data-cdm-theme] .site-header .brand { color: var(--ink); }
+html[data-cdm-theme] .site-header ~ main .project-card { background: var(--paper-2); border-radius: 0; }
+html[data-cdm-theme] .site-header ~ main .page-heading h1 { font-family: Georgia, serif; font-weight: 500; }
+html[data-cdm-theme] .site-header ~ main .eyebrow,
+html[data-cdm-theme] .site-header ~ main .project-meta,
+html[data-cdm-theme] .site-header ~ footer { color: #51594f; }
+html[data-cdm-theme] .site-header .cdm-theme-control select { background: var(--paper-2); color: var(--ink); }
+html[data-cdm-theme] .site-header .cdm-theme-control { color: var(--ink); }
+
+@media (forced-colors: active) {
+  .cdm-theme-control select { forced-color-adjust: auto; }
+  html[data-cdm-theme] .worktable { background: Canvas; }
+}
+html[data-cdm-theme] .terminal-bar { background: #303933; color: #c0c9c1; border-color: #62706a; }

@@ -7,6 +7,8 @@
   <meta name="theme-color" content="#171a18">
   <title>Cour de Miracles — Unix Atelier</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/web-themes.css?v=1">
+  <script src="js/web-themes.js?v=1"></script>
 </head>
 <body>
   <div class="desktop" id="desktop" data-workspace="desk">
@@ -25,6 +27,14 @@
       <div class="system-tools">
         <span class="system-state"><i aria-hidden="true"></i> locale</span>
         <time id="system-clock" datetime="00:00">00:00</time>
+        <label class="cdm-theme-control" hidden>
+          <span>Tema</span>
+          <select id="cdm-theme" aria-label="Tema grafico">
+            <option value="originale">Originale</option>
+            <option value="ibrido">Ibrido</option>
+            <option value="speculative">Speculative</option>
+          </select>
+        </label>
         <button class="command-button" id="command-button" type="button" aria-haspopup="dialog">comandi <kbd>Ctrl K</kbd></button>
       </div>
     </header>
