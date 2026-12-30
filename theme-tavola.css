@@ -1,0 +1,102 @@
+/* Reversible architectural-sheet theme. Layout, model rendering and navigation stay intact. */
+.theme-switch {
+  flex: none; min-height: 28px; padding: 3px 9px;
+  border: 1px solid var(--line); background: transparent;
+  color: inherit; font: inherit; cursor: pointer; white-space: nowrap;
+}
+.theme-switch:hover { border-color: var(--green); color: var(--green); }
+.theme-switch[hidden] { display: none; }
+.system-tools { gap: 10px; }
+@media (min-width: 681px) and (max-width: 790px) {
+  .system-tools time { display: none; }
+  .command-button { font-size: 0; }
+}
+html[data-cdm-theme="tavola"] {
+  color-scheme: light;
+  --graphite: #e7e4da; --graphite-2: #f0ede4;
+  --panel: #f2efe6; --panel-2: #e6e1d4;
+  --line: #949c94; --line-soft: rgba(37,69,67,.18);
+  --paper: #f5f1e7; --paper-2: #e4dfd1; --ink: #223331;
+  --text: #263a37; --muted: #536661;
+  --green: #266d64; --green-bright: #236a61; --amber: #975113;
+  --red: #98513d; --blue: #2f6474;
+  --shadow: 7px 9px 0 rgba(42,57,51,.11);
+}
+html[data-cdm-theme="tavola"] :is(.system-bar,.status-bar) {
+  background: #e3e1d6; color: #435652; border-color: #70807a;
+  box-shadow: none;
+}
+html[data-cdm-theme="tavola"] .brand { color: #223331; }
+html[data-cdm-theme="tavola"] .brand-mark { border: 1px solid #266d64; color: #266d64; }
+html[data-cdm-theme="tavola"] .workspace-tab { border-color: #c3c9bf; color: #40534e; }
+html[data-cdm-theme="tavola"] .workspace-tab.is-active { color: #223331; background:#f5f1e7; box-shadow:inset 0 -3px 0 #b96c2d; }
+html[data-cdm-theme="tavola"] .workspace-tab:hover { background:#eee9dc; }
+html[data-cdm-theme="tavola"] .workspace-tab span { color: #596b64; }
+html[data-cdm-theme="tavola"] kbd { background: #f3efe3; color: #253c37; border-color:#adb6aa; }
+html[data-cdm-theme="tavola"] .theme-switch[aria-pressed="true"] { border-color:#266d64; color:#f5f1e7; background:#266d64; }
+html[data-cdm-theme="tavola"] :is(.desktop-body,.workspace-desk,.workspace-sphere,.workspace-collection,.workspace-media) { background:#a1aba0; }
+html[data-cdm-theme="tavola"] .tile { border-color:#a1aba0; box-shadow:none; }
+html[data-cdm-theme="tavola"] .window-bar { background:#E2E5DA; border-color:#a1aba0; color:#455a53; }
+html[data-cdm-theme="tavola"] .window-name { color:#f8f3e7; border-color:#295950; background:#295950; }
+html[data-cdm-theme="tavola"] :is(.window-status,.tree-row small,.tree-twist,.browser-footer) { color:#536661; }
+html[data-cdm-theme="tavola"] .browser-footer { border-color:#b7c0b3; }
+html[data-cdm-theme="tavola"] .tree-row { color:#263a37; overflow-wrap:anywhere; }
+html[data-cdm-theme="tavola"] .child-row { color:#40534e; }
+html[data-cdm-theme="tavola"] .child-row::before { background:#bec8b9; }
+html[data-cdm-theme="tavola"] .tree-row:hover,html[data-cdm-theme="tavola"] .tree-row.is-selected { color:#173d35; background:#dce7d8; }
+html[data-cdm-theme="tavola"] .folder-row.is-expanded { background:#e2e8dd; }
+html[data-cdm-theme="tavola"] .worktable {
+  background-color:#f2efe5;
+  background-image: linear-gradient(90deg,rgba(50,91,83,.06) 1px,transparent 1px),
+    linear-gradient(rgba(50,91,83,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(50,91,83,.09) 1px,transparent 1px),
+    linear-gradient(rgba(50,91,83,.09) 1px,transparent 1px);
+  background-size: 22px 22px,22px 22px,110px 110px,110px 110px;
+}
+html[data-cdm-theme="tavola"] .worktable::after {
+  inset:10px; border:1px dashed #9aa8a0; background:none;
+}
+html[data-cdm-theme="tavola"] .table-instruction { color:#53645e; }
+html[data-cdm-theme="tavola"] .table-object { box-shadow:var(--shadow); }
+html[data-cdm-theme="tavola"] .table-object:hover,html[data-cdm-theme="tavola"] .table-object:focus-visible { box-shadow:9px 12px 0 rgba(42,57,51,.19); }
+html[data-cdm-theme="tavola"] .table-object.is-selected { outline:2px solid #266d64; outline-offset:3px; }
+html[data-cdm-theme="tavola"] .blueprint-object { color:#143f43; background:#bdcfd0; border:1px solid #57797d; }
+html[data-cdm-theme="tavola"] .blueprint-plan { border-color:#4b777a; background:linear-gradient(90deg,transparent 49%,#6f9291 50%,transparent 51%),linear-gradient(0deg,transparent 54%,#6f9291 55%,transparent 56%); }
+html[data-cdm-theme="tavola"] .blueprint-plan i { border-color:#4b777a; }
+html[data-cdm-theme="tavola"] :is(.folder-object,.folder-tab) { background:#d9a061; color:#302618; }
+html[data-cdm-theme="tavola"] .folder-object { border:1px solid #a36935; }
+html[data-cdm-theme="tavola"] .media-object { background:#a9573f; color:#fff6e9; }
+html[data-cdm-theme="tavola"] .note-object { background:#faf6e9; border:1px solid #a9aa99; }
+html[data-cdm-theme="tavola"] .sphere-portal > span { background:#f2efe6; color:#263a37; border-color:#55756e; }
+html[data-cdm-theme="tavola"] .showcase-control { background:#f2efe6; border-color:#55756e; color:#26594f; }
+html[data-cdm-theme="tavola"] .showcase-control:hover { background:#dce7d8; }
+html[data-cdm-theme="tavola"] .preview-content { border-left:3px solid #b96c2d; }
+html[data-cdm-theme="tavola"] .preview-meta div { background:#e6e4d8; }
+html[data-cdm-theme="tavola"] .preview-meta small { color:#52645e; }
+html[data-cdm-theme="tavola"] .preview-diagram { border-color:#698880; }
+html[data-cdm-theme="tavola"] .terminal-bar .window-name { background:#295950; color:#f8f3e7; }
+html[data-cdm-theme="tavola"] .terminal { background:#ebece2; color:#344842; }
+html[data-cdm-theme="tavola"] .terminal-clear { border-color:#a1aba0; }
+html[data-cdm-theme="tavola"] .terminal-form label,html[data-cdm-theme="tavola"] .terminal-form input { color:#223331; }
+html[data-cdm-theme="tavola"] .terminal-line .error { color:#9b3527; }
+html[data-cdm-theme="tavola"] .terminal-line .warn { color:#895218; }
+html[data-cdm-theme="tavola"] .sphere-stage { color:#f4efe4; }
+html[data-cdm-theme="tavola"] .sphere-heading > span { color:#a5d7c6; }
+html[data-cdm-theme="tavola"] .sphere-stage .node-green { background:#a5d7c6; }
+html[data-cdm-theme="tavola"] .node-list { border-color:#a1aba0; }
+html[data-cdm-theme="tavola"] .node-list button { background:#e4e6d9; color:#40534e; border-color:#a1aba0; }
+html[data-cdm-theme="tavola"] .node-list button:hover,html[data-cdm-theme="tavola"] .node-list button.is-selected { background:#d0dfd2; color:#235e53; }
+html[data-cdm-theme="tavola"] :is(.collection-heading,.media-heading) { border-bottom:1px solid #a1aba0; margin-bottom:16px; }
+html[data-cdm-theme="tavola"] .card-blue { background:#bdcfd0; color:#143f43; }
+html[data-cdm-theme="tavola"] .card-amber { background:#d9a061; color:#302618; }
+html[data-cdm-theme="tavola"] .monitor-screen { color:#f4efe4; }
+html[data-cdm-theme="tavola"] .monitor-copy button { color:#a5d7c6; border-color:#a5d7c6; }
+html[data-cdm-theme="tavola"] .command-palette { background:#f2efe6; box-shadow:12px 12px 0 #0003; }
+html[data-cdm-theme="tavola"] :is(.palette-head,.command-option) { border-color:#c3ccc1; }
+html[data-cdm-theme="tavola"] #palette-input { background:#faf6e9; color:#223331; border-color:#a1aba0; }
+html[data-cdm-theme="tavola"] .command-option { color:#344842; }
+html[data-cdm-theme="tavola"] .command-option:hover,html[data-cdm-theme="tavola"] .command-option.is-active { background:#dce7d8; color:#173d35; }
+html[data-cdm-theme="tavola"] :is(.command-option small,.palette-head kbd,.palette-help) { color:#536661; }
+@media(max-width:900px) {
+  html[data-cdm-theme="tavola"] .tree-row { background:#f2efe6; border-color:#a1aba0; }
+}
