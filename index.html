@@ -7,6 +7,8 @@
   <meta name="theme-color" content="#171a18">
   <title>Cour de Miracles — Unix Atelier</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-tavola.css?v=1">
+  <script src="theme-tavola.js?v=1"></script>
 </head>
 <body>
   <div class="desktop" id="desktop" data-workspace="desk">
@@ -25,6 +27,7 @@
       <div class="system-tools">
         <span class="system-state"><i aria-hidden="true"></i> locale</span>
         <time id="system-clock" datetime="00:00">00:00</time>
+        <button class="theme-switch" id="cdm-theme-switch" type="button" aria-pressed="false" aria-label="Attiva il tema Tavola" hidden>Tavola</button>
         <button class="command-button" id="command-button" type="button" aria-haspopup="dialog">comandi <kbd>Ctrl K</kbd></button>
       </div>
     </header>
